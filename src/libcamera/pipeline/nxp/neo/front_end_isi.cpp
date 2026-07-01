@@ -68,7 +68,8 @@ public:
 	};
 	int init(const FrontEndHandler::MatchParams &matchParams,
 		 const InitParams &initParams);
-	int configureFrontEnd(V4L2SubdeviceFormat &sdFormat, Transform transform);
+	int configureFrontEnd(V4L2SubdeviceFormat &sdFormat, Transform transform,
+			  bool setupLinks = true);
 	bool sharedGraph() { return sharedGraph_; }
 	int setSharedGraph();
 
@@ -267,7 +268,13 @@ int FrontEndCameraIsi::configure(
 				<< "Reconfigure shared frontend graph to "
 				<< subdevFormat.toString();
 
-			int ret = configureFrontEnd(subdevFormat, transform);
+			/*
+			 * Links and routings for shared graphs are configured once
+			 * from acquireDevice(). When another camera on the same
+			 * MAX96724 is already streaming, only update this camera
+			 * path format. Re-enabling media links may fail with EBUSY.
+			 */
+			int ret = configureFrontEnd(subdevFormat, transform, false);
 			if (ret)
 				return ret;
 
@@ -476,16 +483,18 @@ cleanup:
 }
 
 int FrontEndCameraIsi::configureFrontEnd(V4L2SubdeviceFormat &sensorFormat,
-					 Transform transform)
+					 Transform transform, bool setupLinks)
 {
 	int ret;
 
-	/* Setup the media links for each stream graph. */
-	for (const auto &[stream, entity] : streamEntries_) {
-		const StreamGraph &streamGraph = entity.streamGraph;
-		ret = streamGraph.initLinks();
-		if (ret)
-			return ret;
+	if (setupLinks) {
+		/* Setup the media links for each stream graph. */
+		for (const auto &[stream, entity] : streamEntries_) {
+			const StreamGraph &streamGraph = entity.streamGraph;
+			ret = streamGraph.initLinks();
+			if (ret)
+				return ret;
+		}
 	}
 
 	/*
