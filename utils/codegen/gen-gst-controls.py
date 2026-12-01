@@ -21,8 +21,9 @@ from controls import Control
 exposed_controls = [
     'AeEnable', 'AeMeteringMode', 'AeConstraintMode', 'AeExposureMode',
     'ExposureValue', 'ExposureTime', 'ExposureTimeMode',
-    'AnalogueGain', 'AnalogueGainMode', 'AeFlickerPeriod',
+    'AnalogueGain', 'AnalogueGainMode', 'AeFlickerMode', 'AeFlickerPeriod',
     'Brightness', 'Contrast', 'AwbEnable', 'AwbMode', 'ColourGains',
+    'ColourTemperature',
     'Saturation', 'Sharpness', 'ColourCorrectionMatrix', 'ScalerCrop',
     'DigitalGain', 'AfMode', 'AfRange', 'AfSpeed', 'AfMetering', 'AfWindows',
     'LensPosition', 'Gamma',
