@@ -118,8 +118,30 @@ Process::Process()
 
 Process::~Process()
 {
+	if (!pidfd_.isValid())
+		return;
+
 	kill();
-	/* \todo wait for child process to exit */
+
+	/*
+	 * The pidfd notifier dies with this object, so onPidfdNotify() will
+	 * never reap the child. Wait for it here, or it stays a zombie of the
+	 * parent until the parent exits.
+	 */
+	pidfdNotify_.reset();
+
+	siginfo_t info;
+	int ret;
+	do {
+		ret = waitid(static_cast<idtype_t>(P_PIDFD), pidfd_.get(), &info, WEXITED);
+	} while (ret < 0 && errno == EINTR);
+
+	if (ret < 0) {
+		int err = errno;
+		LOG(Process, Debug)
+			<< this << "[" << pid_ << ":" << pidfd_.get() << "]"
+			<< " waitid() failed: " << strerror(err);
+	}
 }
 
 /**

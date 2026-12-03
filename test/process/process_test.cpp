@@ -7,6 +7,8 @@
 
 #include <array>
 #include <iostream>
+#include <memory>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include <libcamera/base/event_dispatcher.h>
@@ -73,6 +75,26 @@ protected:
 		if (exitCode != exitCode_) {
 			cerr << "exit code should be " << exitCode
 			     << ", actual is " << exitCode_ << endl;
+			return TestFail;
+		}
+
+		/* Test that destroying a running process reaps the child. */
+		auto proc = std::make_unique<Process>();
+		ret = proc->start(self(), args);
+		if (ret) {
+			cerr << "failed to start second process" << endl;
+			return TestFail;
+		}
+		proc.reset();
+
+		/* Give a child that was not reaped time to become a zombie. */
+		usleep(100000);
+
+		siginfo_t info = {};
+		ret = waitid(P_ALL, 0, &info, WEXITED | WNOHANG | WNOWAIT);
+		if (ret == 0 && info.si_pid != 0) {
+			cerr << "destroyed process " << info.si_pid
+			     << " was not reaped" << endl;
 			return TestFail;
 		}
 
