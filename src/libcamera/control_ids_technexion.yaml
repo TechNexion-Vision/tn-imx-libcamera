@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# Copyright (C) 2026, TechNexion Ltd.
+#
+%YAML 1.1
+---
+# TechNexion vendor controls for the NXP Neo pipeline
+#
+# The names follow the GigE Vision custom feature names used by TechNexion
+# cameras. Each control is a single scalar value.
+#
+# These controls are defined only. No IPA implements them yet, so they are
+# not reported in Camera::controls() and setting them has no effect.
+vendor: technexion
+controls:
+  - AutoExposureTimeLowerLimit:
+      type: int32_t
+      direction: in
+      description: |
+        Lower limit of the exposure time the AE algorithm may select, in
+        microseconds.
+
+        Applies only while auto exposure is running. The valid range is
+        reported by the IPA in Camera::controls().
+
+        \sa AutoExposureTimeUpperLimit
+
+  - AutoExposureTimeUpperLimit:
+      type: int32_t
+      direction: in
+      description: |
+        Upper limit of the exposure time the AE algorithm may select, in
+        microseconds.
+
+        Applies only while auto exposure is running. The valid range is
+        reported by the IPA in Camera::controls().
+
+        \sa AutoExposureTimeLowerLimit
+
+  - AutoTargetBrightness:
+      type: int32_t
+      direction: in
+      description: |
+        Target brightness (mean luminance level) the AE algorithm converges
+        to.
+
+        A value of 0 selects the target defined by the camera tuning. Other
+        values set the target directly; the valid range and its scale are
+        reported by the IPA in Camera::controls().
+
+  - AutoGainLowerLimit:
+      type: float
+      direction: in
+      description: |
+        Lower limit of the analogue gain the AE algorithm may select, as a
+        linear multiplier in the same unit as AnalogueGain.
+
+        Applies only while auto exposure is running. The valid range is
+        reported by the IPA in Camera::controls().
+
+        \sa AutoGainUpperLimit
+
+  - AutoGainUpperLimit:
+      type: float
+      direction: in
+      description: |
+        Upper limit of the analogue gain the AE algorithm may select, as a
+        linear multiplier in the same unit as AnalogueGain.
+
+        Applies only while auto exposure is running. The valid range is
+        reported by the IPA in Camera::controls().
+
+        \sa AutoGainLowerLimit
+
+...
