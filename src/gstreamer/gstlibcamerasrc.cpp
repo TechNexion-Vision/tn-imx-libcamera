@@ -509,8 +509,6 @@ gst_libcamera_src_open(GstLibcameraSrc *self)
 		return false;
 	}
 
-	self->state->controls_.setCamera(cam);
-
 	cam->requestCompleted.connect(self->state, &GstLibcameraSrcState::requestCompleted);
 
 	/* No need to lock here, we didn't start our threads yet. */
@@ -624,6 +622,12 @@ gst_libcamera_src_negotiate(GstLibcameraSrc *self)
 				  ("Failed to configure camera: %s", g_strerror(-ret)),
 				  ("Camera::configure() failed with error code %i", ret));
 		return false;
+	}
+
+	/* Some IPA controls are only available after stream configuration. */
+	{
+		GLibLocker lock(GST_OBJECT(self));
+		state->controls_.setCamera(state->cam_);
 	}
 
 	/* Check frame duration bounds within controls::FrameDurationLimits */
@@ -979,6 +983,11 @@ gst_libcamera_src_close(GstLibcameraSrc *self)
 		GST_ELEMENT_WARNING(self, RESOURCE, BUSY,
 				    ("Camera '%s' is still in use.", state->cam_->id().c_str()),
 				    ("libcamera::Camera.release() failed: %s", g_strerror(-ret)));
+	}
+
+	{
+		GLibLocker lock(GST_OBJECT(self));
+		state->controls_.setCamera(nullptr);
 	}
 
 	state->cam_.reset();

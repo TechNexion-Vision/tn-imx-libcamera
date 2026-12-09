@@ -244,6 +244,11 @@ bool GstCameraControls::setProperty(guint propId, const GValue *value,
 
 void GstCameraControls::setCamera(const std::shared_ptr<libcamera::Camera> &cam)
 {
+	if (!cam) {
+		capabilities_ = {};
+		return;
+	}
+
 	capabilities_ = cam->controls();
 
 	/*
