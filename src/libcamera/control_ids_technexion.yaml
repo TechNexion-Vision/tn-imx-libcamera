@@ -9,8 +9,7 @@
 # The names follow the GigE Vision custom feature names used by TechNexion
 # cameras. Each control is a single scalar value.
 #
-# These controls are defined only. No IPA implements them yet, so they are
-# not reported in Camera::controls() and setting them has no effect.
+# A camera advertises the controls that its IPA and tuning implement.
 vendor: technexion
 controls:
   - AutoExposureTimeLowerLimit:
@@ -71,5 +70,19 @@ controls:
         reported by the IPA in Camera::controls().
 
         \sa AutoGainLowerLimit
+
+  - DenoiseStrength:
+      type: float
+      direction: in
+      description: |
+        Spatial noise reduction strength from 0 to 100. A value of 50 uses the
+        default tuned strength. A value of 0 selects the minimum strength.
+
+  - BacklightCompensation:
+      type: float
+      direction: in
+      description: |
+        Backlit scene tone mapping strength from 0 to 100. A value of 0 uses
+        the default tuned tone mapping.
 
 ...
