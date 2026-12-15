@@ -28,6 +28,7 @@ exposed_controls = [
     'DigitalGain', 'AfMode', 'AfRange', 'AfSpeed', 'AfMetering', 'AfWindows',
     'LensPosition', 'Gamma', 'Hue', 'HdrMode', 'LensShadingCorrectionEnable',
     'DenoiseStrength', 'BacklightCompensation',
+    'ColorProfile', 'LensShadingCorrectionStrength',
     'AutoExposureTimeLowerLimit', 'AutoExposureTimeUpperLimit',
     'AutoTargetBrightness', 'AutoGainLowerLimit', 'AutoGainUpperLimit',
 ]

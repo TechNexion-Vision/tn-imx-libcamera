@@ -85,4 +85,40 @@ controls:
         Backlit scene tone mapping strength from 0 to 100. A value of 0 uses
         the default tuned tone mapping.
 
+  - ColorProfile:
+      type: int32_t
+      direction: in
+      description: |
+        Selects a colour correction matrix (CCM) preset profile.
+
+        The selected profile composes with Saturation. The valid values are
+        reported by the IPA in Camera::controls().
+      enum:
+        - name: ColorProfileStandard
+          value: 0
+          description: Default tuned neutral colour profile.
+        - name: ColorProfileVivid
+          value: 1
+          description: Boosted colour separation for vivid rendering.
+        - name: ColorProfileNatural
+          value: 2
+          description: Softer, muted colour rendering.
+        - name: ColorProfileWarm
+          value: 3
+          description: Warm golden-amber colour tone.
+        - name: ColorProfileCool
+          value: 4
+          description: Cool blue-shifted colour tone.
+
+  - LensShadingCorrectionStrength:
+      type: float
+      direction: in
+      description: |
+        Lens shading correction (vignetting) strength in percent, from 0 to
+        150. A value of 100 applies the default tuned vignetting table
+        unmodified, 0 disables lens shading correction, and values above 100
+        boost corner compensation.
+
+        Applies while LensShadingCorrectionEnable is true.
+
 ...
