@@ -85,6 +85,18 @@ controls:
         Backlit scene tone mapping strength from 0 to 100. A value of 0 uses
         the default tuned tone mapping.
 
+  - ColorCorrectionEnable:
+      type: bool
+      direction: in
+      description: |
+        Enable or disable the colour correction matrix (CCM) stage.
+
+        When false, the CCM matrix is bypassed (identity matrix), disabling
+        ColorProfile and CCM-based colour adjustments while preserving YUV
+        colour space conversion.
+
+        \sa ColorProfile
+
   - ColorProfile:
       type: int32_t
       direction: in

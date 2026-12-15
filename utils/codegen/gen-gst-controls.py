@@ -21,16 +21,18 @@ from controls import Control
 exposed_controls = [
     'AeEnable', 'AeMeteringMode', 'AeConstraintMode', 'AeExposureMode',
     'ExposureValue', 'ExposureTime', 'ExposureTimeMode',
+    'AutoExposureTimeLowerLimit', 'AutoExposureTimeUpperLimit',
+    'AutoTargetBrightness',
     'AnalogueGain', 'AnalogueGainMode', 'AeFlickerMode', 'AeFlickerPeriod',
-    'Brightness', 'Contrast', 'AwbEnable', 'AwbMode', 'ColourGains',
-    'ColourTemperature',
+    'AutoGainLowerLimit', 'AutoGainUpperLimit',
+    'AwbEnable', 'AwbMode', 'ColourGains', 'ColourTemperature',
+    'Brightness', 'Contrast',
     'Saturation', 'Sharpness', 'ColourCorrectionMatrix', 'ScalerCrop',
     'DigitalGain', 'AfMode', 'AfRange', 'AfSpeed', 'AfMetering', 'AfWindows',
-    'LensPosition', 'Gamma', 'Hue', 'HdrMode', 'LensShadingCorrectionEnable',
-    'DenoiseStrength', 'BacklightCompensation',
-    'ColorProfile', 'LensShadingCorrectionStrength',
-    'AutoExposureTimeLowerLimit', 'AutoExposureTimeUpperLimit',
-    'AutoTargetBrightness', 'AutoGainLowerLimit', 'AutoGainUpperLimit',
+    'LensPosition', 'Gamma', 'HdrMode',
+    'Hue', 'DenoiseStrength', 'BacklightCompensation',
+    'LensShadingCorrectionEnable', 'LensShadingCorrectionStrength',
+    'ColorCorrectionEnable', 'ColorProfile',
 ]
 
 
